@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp32
+{
+    public interface IDrivable
+    {
+        void Drive();
+    }
+
+    public abstract class Vehicle
+    {
+        protected string _brand;
+        protected string _model;
+        protected int _year;
+
+
+        public string Brand
+        {
+            get { return _brand; }
+            set { _brand = value; }
+        }
+
+        public string Model
+        {
+            get { return _model; }
+            set { _model = value; }
+        }
+
+        public int Year
+        {
+            get { return _year; }
+            set { _year = value; }
+        }
+
+        public Vehicle(string brand, string model, int year)
+        {
+            _brand = brand;
+            _model = model;
+            _year = year;
+        }
+
+        public abstract void StartEngine();
+
+        public virtual string GetInfo()
+        {
+            return $"Марка: {_brand}, Модель: {_model}, Год выпуска: {_year}";
+        }
+    }
+
+    public class Car : Vehicle, IDrivable
+    {
+        private int _numberOfDoors;
+
+        public int NumberOfDoors
+        {
+            get { return _numberOfDoors; }
+            set { _numberOfDoors = value; }
+        }
+
+        public Car(string brand, string model, int year, int numberOfDoors)
+            : base(brand, model, year)
+        {
+            _numberOfDoors = numberOfDoors;
+        }
+
+        public override void StartEngine()
+        {
+            Console.WriteLine("Двигатель автомобиля заведён");
+        }
+
+        public override string GetInfo()
+        {
+            return base.GetInfo() + $", Количество дверей: {_numberOfDoors}";
+        }
+
+        public void Drive()
+        {
+            Console.WriteLine("Автомобиль едет по дороге.");
+        }
+    }
+
+    public class Motorcycle : Vehicle, IDrivable
+    {
+        private bool _hasSidecar;
+
+        public bool HasSidecar
+        {
+            get { return _hasSidecar; }
+            set { _hasSidecar = value; }
+        }
+
+        public Motorcycle(string brand, string model, int year, bool hasSidecar)
+            : base(brand, model, year)
+        {
+            _hasSidecar = hasSidecar;
+        }
+
+        public override void StartEngine()
+        {
+            Console.WriteLine("Двигатель мотоцикла заведён");
+        }
+
+        public override string GetInfo()
+        {
+            string sidecarInfo = _hasSidecar ? "с коляской" : "без коляски";
+            return base.GetInfo() + $", Наличие коляски: {sidecarInfo}";
+        }
+
+        public void Drive()
+        {
+            Console.WriteLine("Мотоцикл едет по дороге.");
+        }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+
+            Car myCar = new Car("BMW", "M5F10", 2016, 4);
+            Motorcycle myMoto = new Motorcycle("Harley-Davidson", "FL", 1942, true);
+
+            Console.WriteLine(myCar.GetInfo());
+            myCar.StartEngine();
+
+
+            Console.WriteLine(myMoto.GetInfo());
+            myMoto.StartEngine();
+
+            Console.WriteLine();
+            Console.WriteLine("--- Дополнительно (Пункт 5) ---");
+
+            IDrivable carInterface = myCar;
+            IDrivable motoInterface = myMoto;
+
+            carInterface.Drive();
+            motoInterface.Drive();
+
+            Console.ReadLine();
+        }
+    }
+}
