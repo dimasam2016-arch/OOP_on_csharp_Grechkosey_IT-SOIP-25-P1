@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp13
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Car bmw = new Car();
+            bmw.Model = "BMW M5 F10";
+            bmw.Speed = 250;
+            bmw.ShowStatus();
+            bmw.Accelerate();
+
+            Console.WriteLine();
+
+            Car mercedes = new Car();
+            mercedes.Model = "Mercedes-AMG E63";
+            mercedes.Speed = 200;
+            mercedes.ShowStatus();
+
+            Console.WriteLine("\nПробуем поставить скорость 500 км/ч...");
+            mercedes.Speed = 500;
+            mercedes.ShowStatus();
+
+            Console.ReadLine();
+        }
+    }
+
+    public class Car
+    {
+        public string Model;
+        private int _speed;
+
+        public int Speed
+        {
+            get { return _speed; }
+            set
+            {
+                if (value >= 0 && value <= 350)
+                {
+                    _speed = value;
+                }
+                else
+                {
+                    Console.WriteLine("Ошибка: скорость должна быть от 0 до 350 км/ч");
+                }
+            }
+        }
+
+        public void ShowStatus()
+        {
+            Console.WriteLine($"Автомобиль {Model}. Текущая скорость: {Speed} км/ч");
+        }
+
+        public void Accelerate()
+        {
+            Speed = 350;
+            Console.WriteLine($"{Model} разогнался до максимальной скорости!");
+        }
+    }
+}
