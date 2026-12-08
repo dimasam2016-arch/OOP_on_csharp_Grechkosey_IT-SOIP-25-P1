@@ -1,0 +1,64 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp13
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Rectangle r = new Rectangle();
+            r.Width = 5;
+            r.Height = 10;
+            Console.WriteLine($"Площадь: {r.Area()}");
+
+            Console.ReadLine();
+        }
+    }
+
+    public class Rectangle
+    {
+        private double _width;
+        private double _height;
+
+        public double Width
+        {
+            get { return _width; }
+            set
+            {
+                if (value > 0)
+                {
+                    _width = value;
+                }
+                else
+                {
+                    Console.WriteLine("Ошибка: ширина должна быть > 0");
+                }
+            }
+        }
+
+        public double Height
+        {
+            get { return _height; }
+            set
+            {
+                if (value > 0)
+                {
+                    _height = value;
+                }
+                else
+                {
+                    Console.WriteLine("Ошибка: высота должна быть > 0");
+                }
+            }
+        }
+
+        public double Area()
+        {
+            return _width * _height;
+        }
+    }
+}
