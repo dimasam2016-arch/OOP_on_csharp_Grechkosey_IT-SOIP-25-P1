@@ -1,0 +1,64 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp2
+{
+    public class Book
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        public string Author { get; set; }
+    }
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            var catalog = new List<Book>
+            {
+                new Book { Id = 1, Title = "Война и мир", Author = "Лев Толстой" },
+                new Book { Id = 2, Title = "Преступление и наказание", Author = "Федор Достоевский" },
+                new Book { Id = 3, Title = "Мастер и Маргарита", Author = "Михаил Булгаков" },
+                new Book { Id = 4, Title = "Люди Бездны", Author = "Джек Лондон" }
+            };
+
+            Console.WriteLine("1. каталог книг:");
+            foreach (var book in catalog)
+            {
+                Console.WriteLine($"ID: {book.Id}, Название: {book.Title}, Автор: {book.Author}");
+            }
+            Console.WriteLine();
+
+            var issuedBooks = new Dictionary<int, string>();
+
+            issuedBooks.Add(1, "Арсений");
+            issuedBooks.Add(3, "Владимир");
+            issuedBooks.Add(4, "Эльдар");
+
+            Console.WriteLine("2. выданные книги:");
+            foreach (var pair in issuedBooks)
+            {
+                Console.WriteLine($"Книга с ID {pair.Key} выдана читателю: {pair.Value}");
+            }
+            Console.WriteLine();
+
+            var uniqueReaders = new HashSet<string>();
+
+            foreach (var reader in issuedBooks.Values)
+            {
+                uniqueReaders.Add(reader);
+            }
+
+            Console.WriteLine("3. уникальные читатели:");
+            foreach (var reader in uniqueReaders)
+            {
+                Console.WriteLine(reader);
+            }
+
+            Console.ReadLine();
+        }
+    }
+}
